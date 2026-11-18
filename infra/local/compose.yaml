@@ -23,7 +23,7 @@ x-wp-common: &wp-common
     WORDPRESS_CONFIG_EXTRA: |
       define('FS_METHOD', 'direct');
     # Private SDK auth (dev-dev/v9 branch); harmless when unused (packagist SDK).
-    COMPOSER_AUTH: '{"http-basic":{"git.nfq.asia":{"username":"${GITLAB_USERNAME}","password":"${GITLAB_TOKEN}"}}}'
+    COMPOSER_AUTH: '{"http-basic":{"gitlab.com":{"username":"${GITLAB_USERNAME}","password":"${GITLAB_TOKEN}"}}}'
 
 services:
   mysql:

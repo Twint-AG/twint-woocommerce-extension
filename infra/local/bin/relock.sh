@@ -20,7 +20,7 @@ ENV_FILE="$HERE/../.env"
 GITLAB_USERNAME=""; GITLAB_TOKEN=""
 # shellcheck disable=SC1090
 [ -f "$ENV_FILE" ] && { set -a; . "$ENV_FILE"; set +a; }
-AUTH="{\"http-basic\":{\"git.nfq.asia\":{\"username\":\"${GITLAB_USERNAME:-}\",\"password\":\"${GITLAB_TOKEN:-}\"}}}"
+AUTH="{\"http-basic\":{\"gitlab.com\":{\"username\":\"${GITLAB_USERNAME:-}\",\"password\":\"${GITLAB_TOKEN:-}\"}}}"
 
 VERSIONS=("$@")
 [ ${#VERSIONS[@]} -eq 0 ] && VERSIONS=(8.1 8.2 8.3 8.4 8.5)
