@@ -56,7 +56,7 @@ spc -U
 spc --php-version "\$PHP_VERSION" --extensions "$TESTS_EXT"
 PHP_SUFFIX="\${PHP_VERSION//./}"
 cp "composer\${PHP_SUFFIX}.lock" composer.lock
-[ -n "\${GITLAB_TOKEN:-}" ] && composer config --global gitlab-token.git.nfq.asia "\$GITLAB_TOKEN"
+[ -n "\${GITLAB_TOKEN:-}" ] && composer config --global gitlab-token.gitlab.com "\$GITLAB_TOKEN"
 composer install --no-progress --no-interaction
 vendor/bin/ecs --no-progress-bar
 vendor/bin/rector process --dry-run
@@ -73,7 +73,7 @@ $COPY_SRC_GIT
 apt-get update -qq && apt-get install -y -qq zip >/dev/null
 spc -U
 spc --php-version 8.5 --extensions "$ARCHIVE_EXT"
-[ -n "\${GITLAB_TOKEN:-}" ] && composer config --global gitlab-token.git.nfq.asia "\$GITLAB_TOKEN"
+[ -n "\${GITLAB_TOKEN:-}" ] && composer config --global gitlab-token.gitlab.com "\$GITLAB_TOKEN"
 export CI_COMMIT_REF_SLUG="\${CI_COMMIT_REF_SLUG:-local}"
 ./bin/archive.sh
 cp build/twint-woocommerce-extension-*.zip /artifacts/ 2>/dev/null || true
