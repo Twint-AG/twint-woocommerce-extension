@@ -16,10 +16,7 @@ class ExpressCheckoutGateway extends AbstractGateway
     /**
      * @var string[]
      */
-    public $supports = [
-        'refunds',
-        'products',
-    ];
+    public $supports = ['refunds', 'products'];
 
     public $id = self::UNIQUE_PAYMENT_ID;
 
