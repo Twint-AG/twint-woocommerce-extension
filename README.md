@@ -24,6 +24,36 @@ The module supports the following languages:
 - PHP `soap` extension
 - A TWINT account
 
+### PHP 8.1–8.3 and Composer security advisories
+
+The TWINT SDK depends on the PHP Standard Library (PSL). One PSL vulnerability,
+[GHSA-q8cp-xq93-r9jr](https://github.com/php-standard-library/php-standard-library/security/advisories/GHSA-q8cp-xq93-r9jr),
+is published under two advisory IDs, because PSL was renamed:
+
+| Package                                     | Advisory ID           | Used on      |
+|---------------------------------------------|-----------------------|--------------|
+| `azjezz/psl`                                | `PKSA-m8t6-hj2n-hhkz` | PHP 8.1, 8.2 |
+| `php-standard-library/php-standard-library` | `PKSA-1pqq-yj5w-1wd4` | PHP 8.3      |
+
+Every PSL release that supports PHP 8.1–8.3 is affected. The fix (PSL 6.4) requires PHP 8.4.
+
+Composer 2.9 and later refuses to install affected packages, so on PHP 8.1–8.3
+the installation fails with a message like "these were not loaded, because they
+are affected by security advisories". On PHP 8.4 and later, nothing needs to be done.
+
+The plugin archive ships with its dependencies already installed, so this only
+affects you if you install the plugin or its dependencies with Composer.
+
+This plugin and the TWINT SDK do not use the affected function (`Psl\Filesystem\create_temporary_file()`).
+To install on PHP 8.1–8.3, allow both advisory IDs in your project before running
+`composer require`:
+
+```bash
+composer config policy.advisories.ignore-id --json '["PKSA-m8t6-hj2n-hhkz","PKSA-1pqq-yj5w-1wd4"]'
+```
+
+On Composer 2.9 and 2.10, use `audit.ignore` instead of `policy.advisories.ignore-id`.
+
 ## Configuration
 
 1. **Access TWINT Settings**:
