@@ -34,7 +34,10 @@ done
 sed -i -e "s@0.0.1-dev@${VERSION_DISPLAY}@g" "${PWD}/twint-woocommerce-extension.php"
 
 # Run PHP-Scoper
-composer global require humbug/php-scoper
+# Pinned: scoper.inc.php patches the scoped output (e.g. the PUC factory lookup), so it depends on how this exact
+# version prefixes string literals. 0.19.0 produced a build that fatals at plugin load
+# ("PUC 5.6 does not support updates for plugins using JSON metadata"). Bump only together with a build + load test.
+composer global require humbug/php-scoper:0.18.20
 
 # Remove old build
 rm -rf "${ARCHIVE_BUILD_DIR}"
